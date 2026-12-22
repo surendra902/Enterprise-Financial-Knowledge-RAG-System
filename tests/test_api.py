@@ -1,22 +1,12 @@
 import json
-from types import SimpleNamespace
 
 import pytest
-from local_client import LocalClient
 
 from api import app
 
 READER = {"Authorization": "Bearer " + "r" * 32}
 ADMIN = {"Authorization": "Bearer " + "a" * 32}
 QUESTION = {"query": "Total revenue?", "ticker": "MSFT", "year": 2024}
-
-
-@pytest.fixture
-def client(monkeypatch):
-    monkeypatch.setenv("FINRAG_ADMIN_KEY", "a" * 32)
-    monkeypatch.setenv("FINRAG_READER_KEY", "r" * 32)
-    monkeypatch.setattr(app, "state", SimpleNamespace(service=SimpleNamespace(ready=lambda: False)))
-    return LocalClient(app)
 
 
 def test_auth_and_health(client, monkeypatch):

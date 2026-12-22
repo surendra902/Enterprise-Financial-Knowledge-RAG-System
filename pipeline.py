@@ -6,6 +6,7 @@ import os
 from contextlib import closing
 from functools import cached_property
 
+from finrag.answers import answer
 from finrag.filings import FilingError, SECIngester
 from finrag.search import EmbeddingEngine, Reranker
 from finrag.store import Store
@@ -56,4 +57,4 @@ class FinRAG:
         }
 
     def answer(self, request):
-        return {"status": "abstain", "reason": "verification_unavailable"}
+        return answer(request, self.store)

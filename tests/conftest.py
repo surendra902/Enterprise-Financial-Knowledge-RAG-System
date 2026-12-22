@@ -1,7 +1,10 @@
-"""Synthetic abbreviated iXBRL, never used as production data or read from the answer key."""
+from types import SimpleNamespace
 
+# Synthetic abbreviated iXBRL, never used as production data or read from the answer key.
 import pytest
+from local_client import LocalClient
 
+from api import app
 from finrag.filings import select
 
 SOURCES = {
@@ -79,3 +82,11 @@ def make_filing():
         return select(ticker, cik, year, [row], lambda url: data)
 
     return build
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setenv("FINRAG_ADMIN_KEY", "a" * 32)
+    monkeypatch.setenv("FINRAG_READER_KEY", "r" * 32)
+    monkeypatch.setattr(app, "state", SimpleNamespace(service=SimpleNamespace(ready=lambda: False)))
+    return LocalClient(app)

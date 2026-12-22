@@ -16,6 +16,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
+from finrag.answers import answer as derive_answer
 from finrag.filings import FilingError
 from pipeline import FinRAG
 
@@ -53,6 +54,13 @@ async def refusal(request, exc):
 @app.exception_handler(httpx.HTTPError)
 async def sec_unavailable(request, exc):
     return JSONResponse(status_code=502, content={"reason": "source_unavailable"})
+
+
+@app.middleware("http")
+async def private_responses(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 app.state.service = None
@@ -137,6 +145,10 @@ def search(req: SearchRequest, request: Request):
 def evaluate(req: QueryRequest, instance):
     result = instance.answer(req)
     if result.get("status") == "verified" and result.get("evidence"):
+        # Resolve each claim against the active snapshot again immediately before release.
+        # A stale version or altered amount, citation, formula or free-text answer fails closed.
+        if result != derive_answer(req, instance.store):
+            raise ValueError("Source verification failed")
         return result
     if result.get("status") in {"abstain", "clarify", "needs_review"}:
         return {
