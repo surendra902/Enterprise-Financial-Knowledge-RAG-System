@@ -1,0 +1,378 @@
+{
+  "checked_utc": "2026-12-22T09:58:37.993071+00:00",
+  "documents": {
+    "M24": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+      "accepted_utc": "2024-07-30T20:06:22.000Z",
+      "sha256": "33776710bdb7c94de988ab5285736bcf77cdedbaf60003acbccde65e87cdcb9e",
+      "revision": "92e7d19f1121336434c95c0d2ffd2f6c43a782c372090f2ff75ae8719d377e11",
+      "chunks": 2254,
+      "bytes": 6861030,
+      "document_ids": 2381,
+      "source_pages": 6,
+      "scopes": {
+        "document": 57,
+        "block": 598,
+        "container": 443,
+        "section": 1156
+      },
+      "unique_search_anchors": 692
+    },
+    "M25": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "accepted_utc": "2025-07-30T20:11:40.000Z",
+      "sha256": "305f9131a623399e6797a99e2735120ec4ade8a8771c67ff17de6b14729746a2",
+      "revision": "b70ae437c1b6158a79e9a43843494fd062bb8d2bce1247243f4679453ced4beb",
+      "chunks": 2085,
+      "bytes": 8158186,
+      "document_ids": 2363,
+      "source_pages": 6,
+      "scopes": {
+        "document": 57,
+        "block": 577,
+        "container": 360,
+        "section": 1091
+      },
+      "unique_search_anchors": 686
+    },
+    "A24": {
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+      "accepted_utc": "2024-11-01T10:01:36.000Z",
+      "sha256": "b152f793444595a8d298ea39d0f66c55e2a8b55670ae40fa8f87fcd40a73bdc0",
+      "revision": "8000567f532525d01f5a619d7618c8bad71c4b032c6ddaccd95703aea4d2b49a",
+      "chunks": 1246,
+      "bytes": 1503899,
+      "document_ids": 1453,
+      "source_pages": 4,
+      "scopes": {
+        "section": 729,
+        "block": 373,
+        "container": 144
+      },
+      "unique_search_anchors": 519
+    },
+    "G24": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+      "accepted_utc": "2025-02-05T01:41:40.000Z",
+      "sha256": "4c219f8fdc82ea2a6f348fe4f634491af43ebec0c240341c627a615cfcf59128",
+      "revision": "270d56e0383af9b487b9c93c4230831cd46ee66282267fba4946a78da54ef45a",
+      "chunks": 2156,
+      "bytes": 2528463,
+      "document_ids": 2265,
+      "source_pages": 4,
+      "scopes": {
+        "section": 1199,
+        "block": 536,
+        "container": 421
+      },
+      "unique_search_anchors": 748
+    }
+  },
+  "facts": {
+    "M24_revenue": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_3c083f9d-9cbe-4037-b6c1-310e199227a1",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[25]/tr[12]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "245122",
+      "unit": "USD millions"
+    },
+    "M25_revenue": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[150]/table/tr[12]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "281724",
+      "unit": "USD millions"
+    },
+    "M24_cost_of_revenue": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_f83b52c5-85b5-47e8-b426-6acf56c07f90",
+      "concept": "us-gaap:CostOfGoodsAndServicesSold",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[25]/tr[20]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "74114",
+      "unit": "USD millions"
+    },
+    "M25_cost_of_revenue": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_69280302-a8ff-4273-96e0-4a0ea600c910",
+      "concept": "us-gaap:CostOfGoodsAndServicesSold",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[150]/table/tr[20]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "87831",
+      "unit": "USD millions"
+    },
+    "M24_operating_income": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_9f7b7768-a2fe-467b-a8b5-4ef00c08bfd6",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[25]/tr[29]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "109433",
+      "unit": "USD millions"
+    },
+    "M25_operating_income": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_73173a29-1d08-4327-aaa1-9436332a6097",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[150]/table/tr[29]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "128528",
+      "unit": "USD millions"
+    },
+    "M24_net_income": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_3c4d165a-f26d-4aa0-a83e-99380112214a",
+      "concept": "us-gaap:NetIncomeLoss",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[25]/tr[37]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "88136",
+      "unit": "USD millions"
+    },
+    "M25_net_income": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_557d4ffe-22c6-4a69-9b52-98ab1fae7f74",
+      "concept": "us-gaap:NetIncomeLoss",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[150]/table/tr[37]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "101832",
+      "unit": "USD millions"
+    },
+    "M24_eps_basic": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_5e4e953d-25c6-47ad-9ef1-cb5c19bd6459",
+      "concept": "us-gaap:EarningsPerShareBasic",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[25]/tr[41]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "11.86",
+      "unit": "USD/share"
+    },
+    "M25_eps_basic": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_d2ee5242-af74-451a-bdd9-a5f2b7323260",
+      "concept": "us-gaap:EarningsPerShareBasic",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[150]/table/tr[41]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "13.70",
+      "unit": "USD/share"
+    },
+    "M24_eps_diluted": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_5f32be82-5930-41e2-935a-8629b5e25adc",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[25]/tr[42]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "11.80",
+      "unit": "USD/share"
+    },
+    "M25_eps_diluted": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_32cf87a2-06e5-4707-8106-037fd2c57e5f",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[150]/table/tr[42]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "13.64",
+      "unit": "USD/share"
+    },
+    "M24_assets": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_46cdcc3c-e8b1-4996-bcd6-8491d22d80cc",
+      "concept": "us-gaap:Assets",
+      "context_id": "C_910b395a-5d62-4894-aa42-1da4086261cc",
+      "period_start": null,
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[27]/tr[28]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "512163",
+      "unit": "USD millions"
+    },
+    "M25_assets": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_4c3d68d6-4497-448f-a596-c5d4de799e5b",
+      "concept": "us-gaap:Assets",
+      "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+      "period_start": null,
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[156]/table/tr[28]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "619003",
+      "unit": "USD millions"
+    },
+    "M24_cfo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_5e3b81df-e81c-454e-a9d2-a11ba652f66b",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[28]/tr[26]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "118548",
+      "unit": "USD millions"
+    },
+    "M25_cfo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_18e56dfc-4732-44f8-bda5-cf19e12c869f",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[159]/table/tr[26]/td[4]/p/span/*[name()='ix:nonfraction']",
+      "value": "136162",
+      "unit": "USD millions"
+    },
+    "M24_ppe": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_71ff2950-cbd3-4c83-bb23-32de50415b63",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "context_id": "C_6dbdb3a2-9baf-41b4-922d-f59879124337",
+      "period_start": "2023-07-01",
+      "period_end": "2024-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/table[28]/tr[43]/td[4]/p/span[2]/*[name()='ix:nonfraction']",
+      "value": "-44477",
+      "unit": "USD millions"
+    },
+    "M25_ppe": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_85915332-2e12-4266-8d12-6b5ce94c2aeb",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "column": {
+        "first_column": 4,
+        "last_column": 4
+      },
+      "locator": "/html/body/div[159]/table/tr[43]/td[4]/p/span[2]/*[name()='ix:nonfraction']",
+      "value": "-64551",
+      "unit": "USD millions"
+    },
+    "A24_revenue": {
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm#f-66",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context_id": "c-1",
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "column": {
+        "first_column": 4,
+        "last_column": 5
+      },
+      "locator": "/html/body/div[512]/table/tr[7]/td[2]/span/*[name()='ix:nonfraction']",
+      "value": "391035",
+      "unit": "USD millions"
+    },
+    "G24_revenue": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm#f-157",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context_id": "c-1",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "column": {
+        "first_column": 17,
+        "last_column": 17
+      },
+      "locator": "/html/body/div[875]/table/tr[4]/td[11]/span/*[name()='ix:nonfraction']",
+      "value": "350018",
+      "unit": "USD millions"
+    }
+  },
+  "calculations": {
+    "YOY": {
+      "status": "verified",
+      "value": "14.93",
+      "unit": "percent",
+      "calculation": "100 * (first - second) / second",
+      "evidence": [
+        "M25_revenue",
+        "M24_revenue"
+      ]
+    },
+    "FCF": {
+      "status": "verified",
+      "value": "71611",
+      "unit": "USD millions",
+      "calculation": "first - abs(second)",
+      "evidence": [
+        "M25_cfo",
+        "M25_ppe"
+      ]
+    }
+  },
+  "cases": 28,
+  "citation_occurrences": 24,
+  "chromium": "151.0.7922.34"
+}

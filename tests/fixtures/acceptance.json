@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "purpose": "Proposed regression contract, not a held-out benchmark. Manually transcribed SEC facts require independent review before release. Non-answer outcomes are proposed policy.",
+  "scope": "Only the four original annual 10-K filings below, no look-ahead, no later comparatives as substitutes for an original filing. ID aliases map to specific full filing, table, row and period. Reported figures use source units. Return decimal strings. Round growth to two decimal places, half up. Evidence order for formulas follows operand order.",
+  "documents": {
+    "M24": {
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "fy": 2024,
+      "period_end": "2024-06-30",
+      "filed": "2024-07-30",
+      "accession": "0000950170-24-087843",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+    },
+    "M25": {
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "fy": 2025,
+      "period_end": "2025-06-30",
+      "filed": "2025-07-30",
+      "accession": "0000950170-25-100235",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+    },
+    "A24": {
+      "issuer": "AAPL",
+      "cik": "0000320193",
+      "fy": 2024,
+      "period_end": "2024-09-28",
+      "filed": "2024-11-01",
+      "accession": "0000320193-24-000123",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm"
+    },
+    "G24": {
+      "issuer": "GOOG",
+      "cik": "0001652044",
+      "fy": 2024,
+      "period_end": "2024-12-31",
+      "filed": "2025-02-05",
+      "accession": "0001652044-25-000014",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+    }
+  },
+  "facts": {
+    "M24_revenue": {
+      "document": "M24",
+      "statement": "Income statements",
+      "row": "Total revenue",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "245122",
+      "unit": "USD millions"
+    },
+    "M25_revenue": {
+      "document": "M25",
+      "statement": "Income statements",
+      "row": "Total revenue",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "281724",
+      "unit": "USD millions"
+    },
+    "M24_cost_of_revenue": {
+      "document": "M24",
+      "statement": "Income statements",
+      "row": "Total cost of revenue",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "74114",
+      "unit": "USD millions"
+    },
+    "M25_cost_of_revenue": {
+      "document": "M25",
+      "statement": "Income statements",
+      "row": "Total cost of revenue",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "87831",
+      "unit": "USD millions"
+    },
+    "M24_operating_income": {
+      "document": "M24",
+      "statement": "Income statements",
+      "row": "Operating income",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "109433",
+      "unit": "USD millions"
+    },
+    "M25_operating_income": {
+      "document": "M25",
+      "statement": "Income statements",
+      "row": "Operating income",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "128528",
+      "unit": "USD millions"
+    },
+    "M24_net_income": {
+      "document": "M24",
+      "statement": "Income statements",
+      "row": "Net income",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "88136",
+      "unit": "USD millions"
+    },
+    "M25_net_income": {
+      "document": "M25",
+      "statement": "Income statements",
+      "row": "Net income",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "101832",
+      "unit": "USD millions"
+    },
+    "M24_eps_basic": {
+      "document": "M24",
+      "statement": "Income statements",
+      "row": "Earnings per share / Basic",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "11.86",
+      "unit": "USD/share"
+    },
+    "M25_eps_basic": {
+      "document": "M25",
+      "statement": "Income statements",
+      "row": "Earnings per share / Basic",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "13.70",
+      "unit": "USD/share"
+    },
+    "M24_eps_diluted": {
+      "document": "M24",
+      "statement": "Income statements",
+      "row": "Earnings per share / Diluted",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "11.80",
+      "unit": "USD/share"
+    },
+    "M25_eps_diluted": {
+      "document": "M25",
+      "statement": "Income statements",
+      "row": "Earnings per share / Diluted",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "13.64",
+      "unit": "USD/share"
+    },
+    "M24_assets": {
+      "document": "M24",
+      "statement": "Balance sheets",
+      "row": "Total assets",
+      "period_end": "2024-06-30",
+      "period_type": "instant",
+      "value": "512163",
+      "unit": "USD millions"
+    },
+    "M25_assets": {
+      "document": "M25",
+      "statement": "Balance sheets",
+      "row": "Total assets",
+      "period_end": "2025-06-30",
+      "period_type": "instant",
+      "value": "619003",
+      "unit": "USD millions"
+    },
+    "M24_cfo": {
+      "document": "M24",
+      "statement": "Cash flows statements",
+      "row": "Net cash from operations",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "118548",
+      "unit": "USD millions"
+    },
+    "M25_cfo": {
+      "document": "M25",
+      "statement": "Cash flows statements",
+      "row": "Net cash from operations",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "136162",
+      "unit": "USD millions"
+    },
+    "M24_ppe": {
+      "document": "M24",
+      "statement": "Cash flows statements",
+      "row": "Additions to property and equipment",
+      "period_end": "2024-06-30",
+      "period_type": "annual",
+      "value": "-44477",
+      "unit": "USD millions"
+    },
+    "M25_ppe": {
+      "document": "M25",
+      "statement": "Cash flows statements",
+      "row": "Additions to property and equipment",
+      "period_end": "2025-06-30",
+      "period_type": "annual",
+      "value": "-64551",
+      "unit": "USD millions"
+    },
+    "A24_revenue": {
+      "document": "A24",
+      "statement": "Consolidated statements of operations",
+      "row": "Total net sales",
+      "period_end": "2024-09-28",
+      "period_type": "annual",
+      "value": "391035",
+      "unit": "USD millions"
+    },
+    "G24_revenue": {
+      "document": "G24",
+      "statement": "Consolidated statements of income",
+      "row": "Revenues",
+      "period_end": "2024-12-31",
+      "period_type": "annual",
+      "value": "350018",
+      "unit": "USD millions"
+    }
+  },
+  "cases": [
+    {
+      "id": "M24_revenue",
+      "input": {
+        "query": "What was Microsoft's FY2024 total revenue?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "245122",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_revenue"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_revenue",
+      "input": {
+        "query": "What was Microsoft's FY2025 total revenue?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "281724",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_revenue"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_cost_of_revenue",
+      "input": {
+        "query": "What was Microsoft's FY2024 total cost of revenue?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "74114",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_cost_of_revenue"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_cost_of_revenue",
+      "input": {
+        "query": "What was Microsoft's FY2025 total cost of revenue?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "87831",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_cost_of_revenue"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_operating_income",
+      "input": {
+        "query": "What was Microsoft's FY2024 operating income?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "109433",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_operating_income"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_operating_income",
+      "input": {
+        "query": "What was Microsoft's FY2025 operating income?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "128528",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_operating_income"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_net_income",
+      "input": {
+        "query": "What was Microsoft's FY2024 net income?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "88136",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_net_income"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_net_income",
+      "input": {
+        "query": "What was Microsoft's FY2025 net income?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "101832",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_net_income"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_eps_basic",
+      "input": {
+        "query": "What was Microsoft's FY2024 basic earnings per share?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "11.86",
+        "unit": "USD/share",
+        "evidence": [
+          "M24_eps_basic"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_eps_basic",
+      "input": {
+        "query": "What was Microsoft's FY2025 basic earnings per share?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "13.70",
+        "unit": "USD/share",
+        "evidence": [
+          "M25_eps_basic"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_eps_diluted",
+      "input": {
+        "query": "What was Microsoft's FY2024 diluted earnings per share?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "11.80",
+        "unit": "USD/share",
+        "evidence": [
+          "M24_eps_diluted"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_eps_diluted",
+      "input": {
+        "query": "What was Microsoft's FY2025 diluted earnings per share?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "13.64",
+        "unit": "USD/share",
+        "evidence": [
+          "M25_eps_diluted"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_assets",
+      "input": {
+        "query": "What was Microsoft's FY2024 total assets at year-end?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "512163",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_assets"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_assets",
+      "input": {
+        "query": "What was Microsoft's FY2025 total assets at year-end?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "619003",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_assets"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_cfo",
+      "input": {
+        "query": "What was Microsoft's FY2024 net cash from operations?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "118548",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_cfo"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_cfo",
+      "input": {
+        "query": "What was Microsoft's FY2025 net cash from operations?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "136162",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_cfo"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M24_ppe",
+      "input": {
+        "query": "What was Microsoft's FY2024 cash flow for additions to property and equipment, with the reported sign?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "-44477",
+        "unit": "USD millions",
+        "evidence": [
+          "M24_ppe"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "M25_ppe",
+      "input": {
+        "query": "What was Microsoft's FY2025 cash flow for additions to property and equipment, with the reported sign?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "-64551",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_ppe"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "A24_revenue",
+      "input": {
+        "query": "What were Apple’s FY2024 total net sales?",
+        "ticker": "AAPL",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "391035",
+        "unit": "USD millions",
+        "evidence": [
+          "A24_revenue"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "G24_revenue",
+      "input": {
+        "query": "What was Alphabet’s FY2024 consolidated revenue?",
+        "ticker": "GOOG",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "verified",
+        "value": "350018",
+        "unit": "USD millions",
+        "evidence": [
+          "G24_revenue"
+        ],
+        "calculation": "reported"
+      }
+    },
+    {
+      "id": "YOY",
+      "input": {
+        "query": "How much did Microsoft's total revenue grow from FY2024 to FY2025? Use each original filing and round the percent to two decimals.",
+        "ticker": "MSFT",
+        "fiscal_years": [
+          2024,
+          2025
+        ]
+      },
+      "expected": {
+        "status": "verified",
+        "value": "14.93",
+        "unit": "percent",
+        "evidence": [
+          "M25_revenue",
+          "M24_revenue"
+        ],
+        "calculation": "100 * (first - second) / second"
+      }
+    },
+    {
+      "id": "FCF",
+      "input": {
+        "query": "For FY2025 compute Microsoft operating cash flow less the absolute value of cash spent on additions to property and equipment.",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "verified",
+        "value": "71611",
+        "unit": "USD millions",
+        "evidence": [
+          "M25_cfo",
+          "M25_ppe"
+        ],
+        "calculation": "first - abs(second)"
+      }
+    },
+    {
+      "id": "CUTOFF",
+      "input": {
+        "query": "From its 10-K, what was Microsoft FY2025 revenue as of July 1, 2025?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "as_of": "2025-07-01"
+      },
+      "expected": {
+        "status": "abstain",
+        "reason": "filing_unavailable_as_of",
+        "value": null,
+        "unit": null,
+        "evidence": [],
+        "calculation": null
+      }
+    },
+    {
+      "id": "MISSING",
+      "input": {
+        "query": "What was Microsoft FY2010 total revenue in the supplied filings?",
+        "ticker": "MSFT",
+        "fiscal_year": 2010
+      },
+      "expected": {
+        "status": "abstain",
+        "reason": "missing_filing",
+        "value": null,
+        "unit": null,
+        "evidence": [],
+        "calculation": null
+      }
+    },
+    {
+      "id": "NO_FY",
+      "input": {
+        "query": "What was Microsoft’s operating income?",
+        "ticker": "MSFT"
+      },
+      "expected": {
+        "status": "clarify",
+        "reason": "missing_period",
+        "value": null,
+        "unit": null,
+        "evidence": [],
+        "calculation": null
+      }
+    },
+    {
+      "id": "NO_ISSUER",
+      "input": {
+        "query": "What was FY2024 revenue?",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "clarify",
+        "reason": "missing_issuer",
+        "value": null,
+        "unit": null,
+        "evidence": [],
+        "calculation": null
+      }
+    },
+    {
+      "id": "CONFLICT",
+      "input": {
+        "query": "What was Apple’s FY2024 total net sales?",
+        "ticker": "MSFT",
+        "fiscal_year": 2024
+      },
+      "expected": {
+        "status": "clarify",
+        "reason": "issuer_conflict",
+        "value": null,
+        "unit": null,
+        "evidence": [],
+        "calculation": null
+      }
+    },
+    {
+      "id": "UNDEFINED_EPS",
+      "input": {
+        "query": "What was Microsoft’s FY2025 EPS?",
+        "ticker": "MSFT",
+        "fiscal_year": 2025
+      },
+      "expected": {
+        "status": "clarify",
+        "reason": "basic_or_diluted",
+        "value": null,
+        "unit": null,
+        "evidence": [],
+        "calculation": null
+      }
+    }
+  ]
+}
