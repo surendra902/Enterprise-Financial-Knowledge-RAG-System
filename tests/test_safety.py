@@ -114,3 +114,17 @@ def test_corrupted_output_blocked(client, active, field):
     assert sync.status_code == 503 and sync.headers["cache-control"] == "no-store"
     assert events(stream)[1]["type"] == "error"
     assert "forged" not in sync.text + stream.text
+
+
+@pytest.mark.parametrize(
+    "before,after,reason",
+    [
+        ('scale="6"', 'scale="3"', "scale_conflict"),
+        ("<th>2024</th>", "<th>2025</th>", "column_period_conflict"),
+        ("<th>2024</th>", '<th colspan="0">2024</th>', "ambiguous_columns"),
+    ],
+)
+def test_visible_columns_match_context(active, before, after, reason):
+    result = ask(active(annual("ms24").replace(before, after)))
+    assert result["status"] == "needs_review" and result["reason"] == reason
+    assert result["value"] is None and not result["evidence"]

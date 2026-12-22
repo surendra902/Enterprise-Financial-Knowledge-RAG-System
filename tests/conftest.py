@@ -90,3 +90,22 @@ def client(monkeypatch):
     monkeypatch.setenv("FINRAG_READER_KEY", "r" * 32)
     monkeypatch.setattr(app, "state", SimpleNamespace(service=SimpleNamespace(ready=lambda: False)))
     return LocalClient(app)
+
+
+@pytest.fixture(autouse=True, scope="session")
+def forbid_external_connections():
+    import socket
+
+    original = socket.socket.connect
+
+    def forbid(sock, address):
+        # Windows asyncio implements its internal socket pair using loopback.
+        if isinstance(address, tuple) and address[0] in ("127.0.0.1", "::1"):
+            return original(sock, address)
+        raise AssertionError("External connection forbidden in offline verification")
+
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(socket.socket, "connect", forbid)
+        m.setenv("HF_HUB_OFFLINE", "1")
+        m.setenv("TRANSFORMERS_OFFLINE", "1")
+        yield

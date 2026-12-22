@@ -13,5 +13,5 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
-      - run: ruff check api.py finrag tests
+      - run: ruff check api.py pipeline.py utils.py finrag tests
       - run: git diff --exit-code

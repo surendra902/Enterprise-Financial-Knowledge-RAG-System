@@ -119,6 +119,46 @@ def unit_ok(unit, per_share):
     )
 
 
+def verify_column(table, row, node, metric, filing):
+    """Refuse conflicting visible scales and period headers. Context and units remain mandatory."""
+
+    def positions(tr):
+        left = 0
+        for cell in tr.iterchildren("td", "th"):
+            width = cell.get("colspan", "1")
+            if not re.fullmatch(r"[1-9]\d{0,2}", width):
+                raise FilingError("ambiguous_columns")
+            yield left, left + int(width), cell
+            left += int(width)
+
+    target = next(node.iterancestors("td", "th"), None)
+    span = next(((a, b) for a, b, c in positions(row) if c is target), None)
+    if not span:
+        raise FilingError("unresolved_column")
+    declared = set()
+    years = set()
+    for prior in table.iter("tr"):
+        if prior is row:
+            break
+        if next(prior.iterancestors("table"), None) is not table:
+            continue
+        if next(prior.iter("ix:nonfraction"), None) is not None:
+            continue
+        declared.update(re.findall(r"\bin (thousands|millions|billions)\b", text(prior).lower()))
+        for a, b, cell in positions(prior):
+            if a < span[1] and b > span[0]:
+                years.update(re.findall(r"\b(?:19|20)\d{2}\b", text(cell)))
+    if years and (
+        len(years) != 1 or not years.issubset({str(filing.fiscal_year), filing.report_end[:4]})
+    ):
+        raise FilingError("column_period_conflict")
+    if not metric.startswith("eps_") and declared:
+        powers = {"thousands": "3", "millions": "6", "billions": "9"}
+        if len(declared) != 1 or node.get("scale", "0") != powers[declared.pop()]:
+            raise FilingError("scale_conflict")
+    return {"first_column": span[0] + 1, "last_column": span[1]}
+
+
 def amount(node, metric):
     value = text(node)
     scale = node.get("scale", "0")
@@ -194,6 +234,7 @@ class Facts:
                 label = "Earnings per share / " + label
             if not unit_ok(self.ids.get(node.get("unitref")), metric.startswith("eps_")):
                 raise FilingError("unit_conflict")
+            column = verify_column(table, row, node, metric, filing)
             value, unit = amount(node, metric)
             anchor = node.get("id", "")
             if not re.fullmatch(r"[\w.:-]+", anchor) or self.ids.get(anchor) is not node:
@@ -201,6 +242,7 @@ class Facts:
             matches.append(
                 {
                     "metric": metric,
+                    "column": column,
                     "statement": statement,
                     "row": label,
                     "value": value,

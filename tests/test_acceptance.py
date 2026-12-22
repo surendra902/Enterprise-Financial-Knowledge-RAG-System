@@ -43,7 +43,7 @@ def pilot(tmp_path_factory):
         svc = FinRAG(
             tmp_path_factory.mktemp("pilot"),
             ingester=SimpleNamespace(download=download),
-            encoder=TinyEncoder(),
+            encoder=None if os.getenv("FINRAG_TEST_USE_BGE") == "1" else TinyEncoder(),
         )
         m.setattr(app, "state", SimpleNamespace(service=svc))
         client = LocalClient(app)
@@ -70,6 +70,8 @@ def resolve(item, raw):
     assert fact.get("name") == item["concept"] and fact.text == item["display"]
     row = next(fact.iterancestors("tr"))
     assert item["row"].endswith(row[0].text)
+    assert item["column"] == {"first_column": 2, "last_column": 2}
+    assert fact in row[1].iterdescendants()
     table = next(row.iterancestors("table"))
     assert table.getprevious().text == item["statement"]
     assert fact.getroottree().getpath(fact) == item["locator"]
