@@ -7,15 +7,54 @@ import hmac
 import json
 import logging
 import os
+from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated
 
+import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
+from finrag.filings import FilingError
+from pipeline import FinRAG
+
 log = logging.getLogger(__name__)
-app = FastAPI(title="FinRAG • original annual filings", version="4.0.0")
+
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.service = FinRAG()
+    try:
+        yield
+    finally:
+        app.state.service = None
+
+
+app = FastAPI(title="FinRAG • original annual filings", version="4.0.0", lifespan=lifespan)
+
+
+@app.exception_handler(FilingError)
+async def refusal(request, exc):
+    code = (
+        404
+        if str(exc) in {"missing_filing", "filing_unavailable_as_of", "unresolved_issuer"}
+        else 409
+    )
+    if str(exc) in {
+        "edgar_identity_required",
+        "local_embedding_model_required",
+        "reranker_unavailable",
+    }:
+        code = 503
+    return JSONResponse(status_code=code, content={"reason": str(exc)})
+
+
+@app.exception_handler(httpx.HTTPError)
+async def sec_unavailable(request, exc):
+    return JSONResponse(status_code=502, content={"reason": "source_unavailable"})
+
+
 app.state.service = None
 Ticker = Annotated[str, Field(pattern=r"^[a-zA-Z][a-zA-Z0-9.-]{0,9}$")]
 Year = Annotated[int, Field(ge=2000, le=2100, strict=True)]
@@ -82,6 +121,17 @@ def ready(request: Request):
 @app.post("/ingest", dependencies=[Depends(require_admin)])
 def ingest(req: IngestRequest, request: Request):
     return service(request).ingest(req.ticker.upper(), req.year, as_of=req.as_of)
+
+
+class SearchRequest(IngestRequest):
+    query: str = Field(min_length=3, max_length=1500)
+    top_k: int = Field(6, ge=1, le=20)
+    use_reranker: bool = False
+
+
+@app.post("/search", dependencies=[Depends(require_reader)])
+def search(req: SearchRequest, request: Request):
+    return service(request).search(**req.model_dump())
 
 
 def evaluate(req: QueryRequest, instance):

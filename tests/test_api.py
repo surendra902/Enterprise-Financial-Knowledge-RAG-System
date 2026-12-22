@@ -2,7 +2,7 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from fastapi.testclient import TestClient
+from local_client import LocalClient
 
 from api import app
 
@@ -16,7 +16,7 @@ def client(monkeypatch):
     monkeypatch.setenv("FINRAG_ADMIN_KEY", "a" * 32)
     monkeypatch.setenv("FINRAG_READER_KEY", "r" * 32)
     monkeypatch.setattr(app, "state", SimpleNamespace(service=SimpleNamespace(ready=lambda: False)))
-    return TestClient(app)
+    return LocalClient(app)
 
 
 def test_auth_and_health(client, monkeypatch):
