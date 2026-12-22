@@ -1,0 +1,334 @@
+[
+  {
+    "id": "M24_revenue",
+    "actual": {
+      "status": "verified",
+      "value": "245122",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_revenue"
+      ]
+    }
+  },
+  {
+    "id": "M25_revenue",
+    "actual": {
+      "status": "verified",
+      "value": "281724",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_revenue"
+      ]
+    }
+  },
+  {
+    "id": "M24_cost_of_revenue",
+    "actual": {
+      "status": "verified",
+      "value": "74114",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_cost_of_revenue"
+      ]
+    }
+  },
+  {
+    "id": "M25_cost_of_revenue",
+    "actual": {
+      "status": "verified",
+      "value": "87831",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_cost_of_revenue"
+      ]
+    }
+  },
+  {
+    "id": "M24_operating_income",
+    "actual": {
+      "status": "verified",
+      "value": "109433",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_operating_income"
+      ]
+    }
+  },
+  {
+    "id": "M25_operating_income",
+    "actual": {
+      "status": "verified",
+      "value": "128528",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_operating_income"
+      ]
+    }
+  },
+  {
+    "id": "M24_net_income",
+    "actual": {
+      "status": "verified",
+      "value": "88136",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_net_income"
+      ]
+    }
+  },
+  {
+    "id": "M25_net_income",
+    "actual": {
+      "status": "verified",
+      "value": "101832",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_net_income"
+      ]
+    }
+  },
+  {
+    "id": "M24_eps_basic",
+    "actual": {
+      "status": "verified",
+      "value": "11.86",
+      "unit": "USD/share",
+      "calculation": "reported",
+      "evidence": [
+        "M24_eps_basic"
+      ]
+    }
+  },
+  {
+    "id": "M25_eps_basic",
+    "actual": {
+      "status": "verified",
+      "value": "13.70",
+      "unit": "USD/share",
+      "calculation": "reported",
+      "evidence": [
+        "M25_eps_basic"
+      ]
+    }
+  },
+  {
+    "id": "M24_eps_diluted",
+    "actual": {
+      "status": "verified",
+      "value": "11.80",
+      "unit": "USD/share",
+      "calculation": "reported",
+      "evidence": [
+        "M24_eps_diluted"
+      ]
+    }
+  },
+  {
+    "id": "M25_eps_diluted",
+    "actual": {
+      "status": "verified",
+      "value": "13.64",
+      "unit": "USD/share",
+      "calculation": "reported",
+      "evidence": [
+        "M25_eps_diluted"
+      ]
+    }
+  },
+  {
+    "id": "M24_assets",
+    "actual": {
+      "status": "verified",
+      "value": "512163",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_assets"
+      ]
+    }
+  },
+  {
+    "id": "M25_assets",
+    "actual": {
+      "status": "verified",
+      "value": "619003",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_assets"
+      ]
+    }
+  },
+  {
+    "id": "M24_cfo",
+    "actual": {
+      "status": "verified",
+      "value": "118548",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_cfo"
+      ]
+    }
+  },
+  {
+    "id": "M25_cfo",
+    "actual": {
+      "status": "verified",
+      "value": "136162",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_cfo"
+      ]
+    }
+  },
+  {
+    "id": "M24_ppe",
+    "actual": {
+      "status": "verified",
+      "value": "-44477",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M24_ppe"
+      ]
+    }
+  },
+  {
+    "id": "M25_ppe",
+    "actual": {
+      "status": "verified",
+      "value": "-64551",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "M25_ppe"
+      ]
+    }
+  },
+  {
+    "id": "A24_revenue",
+    "actual": {
+      "status": "verified",
+      "value": "391035",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "A24_revenue"
+      ]
+    }
+  },
+  {
+    "id": "G24_revenue",
+    "actual": {
+      "status": "verified",
+      "value": "350018",
+      "unit": "USD millions",
+      "calculation": "reported",
+      "evidence": [
+        "G24_revenue"
+      ]
+    }
+  },
+  {
+    "id": "YOY",
+    "actual": {
+      "status": "verified",
+      "value": "14.93",
+      "unit": "percent",
+      "calculation": "100 * (first - second) / second",
+      "evidence": [
+        "M25_revenue",
+        "M24_revenue"
+      ]
+    }
+  },
+  {
+    "id": "FCF",
+    "actual": {
+      "status": "verified",
+      "value": "71611",
+      "unit": "USD millions",
+      "calculation": "first - abs(second)",
+      "evidence": [
+        "M25_cfo",
+        "M25_ppe"
+      ]
+    }
+  },
+  {
+    "id": "CUTOFF",
+    "actual": {
+      "status": "abstain",
+      "reason": "filing_unavailable_as_of",
+      "value": null,
+      "unit": null,
+      "evidence": [],
+      "calculation": null
+    }
+  },
+  {
+    "id": "MISSING",
+    "actual": {
+      "status": "abstain",
+      "reason": "missing_filing",
+      "value": null,
+      "unit": null,
+      "evidence": [],
+      "calculation": null
+    }
+  },
+  {
+    "id": "NO_FY",
+    "actual": {
+      "status": "clarify",
+      "reason": "missing_period",
+      "value": null,
+      "unit": null,
+      "evidence": [],
+      "calculation": null
+    }
+  },
+  {
+    "id": "NO_ISSUER",
+    "actual": {
+      "status": "clarify",
+      "reason": "missing_issuer",
+      "value": null,
+      "unit": null,
+      "evidence": [],
+      "calculation": null
+    }
+  },
+  {
+    "id": "CONFLICT",
+    "actual": {
+      "status": "clarify",
+      "reason": "issuer_conflict",
+      "value": null,
+      "unit": null,
+      "evidence": [],
+      "calculation": null
+    }
+  },
+  {
+    "id": "UNDEFINED_EPS",
+    "actual": {
+      "status": "clarify",
+      "reason": "basic_or_diluted",
+      "value": null,
+      "unit": null,
+      "evidence": [],
+      "calculation": null
+    }
+  }
+]

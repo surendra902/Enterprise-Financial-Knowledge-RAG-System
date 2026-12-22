@@ -14,9 +14,7 @@ This branch is an offline-tested private pilot. It supports original 10-K docume
 Use Python 3.11 and a virtual environment. For an offline install use a populated wheel cache or a trusted local wheel directory. The service does not fetch model weights on startup.
 
 ```powershell
-git clone https://github.com/surendra902/Enterprise-Financial-Knowledge-RAG-System.git
-Set-Location Enterprise-Financial-Knowledge-RAG-System
-# Use the reviewed branch or an unpacked copy containing this README.
+# Start in the local codex/verified-finrag checkout or an unpacked source archive.
 uv venv --python 3.11 .venv
 uv pip install -r requirements-dev.txt
 ./.venv/Scripts/python.exe -m pytest -q
@@ -37,6 +35,49 @@ $env:FINRAG_ADMIN_KEY = & ./.venv/Scripts/python.exe -c "import secrets; print(s
 - Admin `POST /ingest` takes `{"ticker":"MSFT","year":2024}`. For a live run set `EDGAR_IDENTITY` to a real name and monitored contact email first. This sends that identity to the SEC. The downloader uses [submissions](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) and a single-process rate limiter below the [SEC access limit](https://www.sec.gov/about/webmaster-frequently-asked-questions). Ingestion is synchronous. Run a single worker. No live download is needed to run the tests.
 - Reader `POST /search` takes `{"query":"What were the primary risks?","ticker":"MSFT","year":2024,"top_k":6,"use_reranker":false}`. Optional `as_of` uses ISO dates. Results are restricted to that filing.
 - Reader `POST /query` and `POST /query/stream` share the same answer policy. SSE clients receive progress, then a completed result or a typed error, then done. Legacy cache management routes are retired.
+
+## Verified numerical answers
+
+Use the reader key with either query endpoint. A minimal request for an already indexed filing looks like this.
+
+```json
+{"query":"What was total revenue?","ticker":"MSFT","fiscal_year":2024}
+```
+
+For a comparison, provide fiscal years in increasing order. The operands come from separate original filings.
+
+```json
+{"query":"Revenue growth","ticker":"MSFT","fiscal_years":[2024,2025],"as_of":"2025-08-01"}
+```
+
+Use `year` or `fiscal_year` for one year. Always send a ticker and explicit period. The supported question language covers consolidated revenue, cost of revenue, operating income, net income, basic and diluted EPS, total assets, cash from operations and signed cash flow for additions to property and equipment. The two formulas are revenue growth and operating cash flow less capex. The parser intentionally rejects unsupported qualifiers, ambiguous questions, unrecognized company names, segment facts and other formulas.
+
+Only `verified` responses contain an answer. Values are decimal strings. Each evidence object records issuer, fiscal year, accession, source digest, revision, URL fragment, HTML path, statement, row, column span, context, concept, unit, sign and scale. References in the answer use the order of the evidence array. Check the status before displaying the answer. Do not substitute zeros for missing values.
+
+| Outcome | Client action |
+|---|---|
+| `verified` | Show the value, unit, calculation and all source references. |
+| `clarify` | Ask for the missing or conflicting input. |
+| `abstain` | Explain the missing data or unsupported question. |
+| `needs_review` | Withhold the value and escalate to a qualified reviewer. A review queue is not implemented yet. |
+| HTTP error or SSE `error` | Discard partial UI state. No answer is available. |
+
+The inline parser is deliberately narrow. It requires recognizable English cover facts, U.S. GAAP concepts, compatible statement headings and row labels, USD units, unique fact IDs and a matching consolidated context. This is a subset of inline XBRL. An unsupported layout can result in abstention even if a person can read the value. A verification status describes the service's evidence checks on the active source. It does not certify the authenticity of an input document.
+
+## Offline acceptance checks
+
+The tests use abbreviated synthetic HTML and the audited accession metadata. Source snippets and fixture IDs are local test data. **Do not treat their generated URL fragments as live SEC citations.** The original [28-case contract](tests/fixtures/acceptance.json) is used only by tests. The normal test run uses a tiny test encoder. For a real offline embedding and reranking run, install `requirements-models.txt`, set both local model paths described above and run the commands below. All tests block outbound Python socket connections except loopback.
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"
+$env:TRANSFORMERS_OFFLINE = "1"
+$env:FINRAG_TEST_USE_BGE = "1"
+$env:FINRAG_TEST_OUTPUT = "$env:TEMP/finrag-test-responses.json"
+./.venv/Scripts/python.exe -X utf8 -m pytest -q
+./.venv/Scripts/ruff.exe check api.py pipeline.py utils.py finrag tests
+```
+
+[Verification record and remaining gates](VERIFICATION.md)
 
 ## Recovery
 
