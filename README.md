@@ -1,84 +1,146 @@
-# FinRAG · SEC financial research pilot
+# FinRAG | Financial research with SEC citations
 
-This branch is an offline-tested private pilot. It supports original 10-K documents with inline XBRL cover facts. Use a separate instance and data directory per research team. Commercial rights, live SEC compatibility, deployment security, broad answer quality and load capacity require separate sign-off.
+[![Verification](https://github.com/surendra902/Enterprise-Financial-Knowledge-RAG-System/actions/workflows/verify.yml/badge.svg?branch=codex%2Fverified-finrag)](https://github.com/surendra902/Enterprise-Financial-Knowledge-RAG-System/actions/workflows/verify.yml)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 
-## Data and search
+FinRAG helps analysts search annual reports and check financial answers against the exact cells in an original SEC 10-K. It combines BM25 keyword search, BGE embeddings, Qdrant and optional MiniLM reranking. A separate numerical path reads inline XBRL, checks the accounting context and calculates answers with decimal arithmetic.
 
-- Select the issuer by CIK, filter to original 10-Ks and validate the fiscal-year focus, fiscal-period focus and report end on the cover. A missing or ambiguous filing stops ingestion. A date-only cutoff requires both filing and acceptance by that day.
-- Store the original document, manifest, source digest, search records, parser and embedding revisions, and float vectors together in SQLite. A replacement becomes active only after both indexes pass validation. The original bundled Qdrant and pickle indexes were mislabeled and are incompatible. Re-ingest from clean sources. Keep the database private and back it up.
-- Reconstruct in-memory Qdrant and BM25 from the selected snapshot for each search. Compare Qdrant payloads and BM25 token counts with the original records. Fuse rankings with RRF. Optionally rerank with MiniLM using its token limit. Search returns passages with source URLs and document locations. A high rank alone is insufficient to publish a financial answer.
-- Open-ended generation, HyDE, raw token streaming and semantic answer reuse are disabled. The pilot requires neither Redis nor Ollama. This intentionally changes the original response schema. Clients must check status before using a result.
+**Scope** · Single-team research pilot · Original US GAAP 10-Ks · USD · Local model inference
 
-## Run locally
+[Evidence and limitations](VERIFICATION.md) · [Financial review](verification/FINANCIAL_REVIEW.md) · [Reproduce the checks](verification/README.md) · [API examples](#api-examples)
 
-Use Python 3.11 and a virtual environment. For an offline install use a populated wheel cache or a trusted local wheel directory. The service does not fetch model weights on startup.
+## Example research question
 
-```powershell
-# Start in the local codex/verified-finrag checkout or an unpacked source archive.
-uv venv --python 3.11 .venv
-uv pip install -r requirements-dev.txt
-./.venv/Scripts/python.exe -m pytest -q
+> How much did Microsoft’s revenue grow from FY2024 to FY2025?
+
+| Source | Reported revenue | Evidence |
+|---|---:|---|
+| Microsoft FY2024 | $245,122 million | [Annual income statement, p. 56](https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm#F_3c083f9d-9cbe-4037-b6c1-310e199227a1) |
+| Microsoft FY2025 | $281,724 million | [Annual income statement, p. 50](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb) |
+
+**14.93% growth** follows from `100 × (281724 − 245122) ÷ 245122`, rounded half up to two decimal places. The response includes both original filings, their SHA-256 digests, the source fragments, periods, units and the ordered operands.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[EDGAR submissions] --> B{Issuer, form and fiscal period}
+    B -->|Match| C[Original inline XBRL]
+    B -->|Ambiguous| D[Withhold result]
+    C --> E[(Versioned SQLite storage)]
+    E --> F[BM25 and Qdrant vector search]
+    F --> G[Rank fusion and optional MiniLM]
+    G --> H[Search passages with locations]
+    E --> I[Check context, unit, row and anchor]
+    I --> J[Decimal calculations]
+    J --> K[Recheck evidence before responding]
+    K --> L[Answer with citations]
+    K -->|Unresolved| D
 ```
 
-Ingestion and search require `requirements-models.txt` plus a local BAAI/bge-small-en-v1.5 snapshot with safetensors. Reranking requires a local cross-encoder/ms-marco-MiniLM-L6-v2 snapshot. Set `FINRAG_BGE_PATH` and optionally `FINRAG_RERANKER_PATH`. The optional model test runs when both paths are set. Published snapshot fingerprints include the embedding model files. Reindex after changing them.
+- **Filing identity.** Resolve ticker to CIK and match fiscal year using the cover and report period. Date cutoffs check both filing and acceptance. A later comparative column cannot replace an earlier filing.
+- **Search.** Index whole table rows and overlapping narrative passages. Both search indexes use the same versioned records. Reciprocal rank fusion combines lexical and vector results.
+- **Financial answers.** Support revenue, cost of revenue, operating income, net income, basic and diluted EPS, total assets, operating cash flow and signed additions to property and equipment. Derive revenue growth or operating cash flow less absolute capital spending.
+- **Evidence.** A numerical citation identifies the statement, row, column, period, unit, inline fact, source revision and URL fragment. Search passages include an HTML path and word offset. `link_scope` distinguishes a block, containing element, section or document link.
+- **Controlled output.** Ambiguous periods, incompatible units, conflicting facts and unresolved anchors withhold the answer. The service does not use generative text, a semantic answer cache or a remote inference API.
 
-Use independently generated secrets for `FINRAG_READER_KEY` and `FINRAG_ADMIN_KEY` (at least 32 characters each). The API accepts a bearer token for the specific role. Permissions are limited to one local trust domain. Bind only to loopback and keep secrets out of source and logs.
+## Quick start
 
-```powershell
-$env:FINRAG_DATA_DIR = ".finrag"
-$env:FINRAG_READER_KEY = & ./.venv/Scripts/python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
-$env:FINRAG_ADMIN_KEY = & ./.venv/Scripts/python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
-./.venv/Scripts/python.exe -m uvicorn api:app --host 127.0.0.1 --workers 1
+Use Python 3.11. Run the commands from the repository root. The first test suite uses synthetic annual reports and runs without SEC credentials or model downloads.
+
+```bash
+python -m venv .venv
+# Linux or macOS
+source .venv/bin/activate
+# Windows PowerShell users can instead run .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python verification/check_financial_evidence.py
 ```
 
-- Public `GET /health` reports process liveness. `GET /ready` returns 503 on a missing or invalid active snapshot.
-- Admin `POST /ingest` takes `{"ticker":"MSFT","year":2024}`. For a live run set `EDGAR_IDENTITY` to a real name and monitored contact email first. This sends that identity to the SEC. The downloader uses [submissions](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) and a single-process rate limiter below the [SEC access limit](https://www.sec.gov/about/webmaster-frequently-asked-questions). Ingestion is synchronous. Run a single worker. No live download is needed to run the tests.
-- Reader `POST /search` takes `{"query":"What were the primary risks?","ticker":"MSFT","year":2024,"top_k":6,"use_reranker":false}`. Optional `as_of` uses ISO dates. Results are restricted to that filing.
-- Reader `POST /query` and `POST /query/stream` share the same answer policy. SSE clients receive progress, then a completed result or a typed error, then done. Legacy cache management routes are retired.
+### Configure the service
 
-## Verified numerical answers
+For ingestion and search, install the local model dependencies and provide a trusted local [BGE small English v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) snapshot with safetensors. [MiniLM L6](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) is optional for reranking. Store models and secrets outside version control. Review model and data rights for your use case.
 
-Use the reader key with either query endpoint. A minimal request for an already indexed filing looks like this.
-
-```json
-{"query":"What was total revenue?","ticker":"MSFT","fiscal_year":2024}
+```bash
+python -m pip install -r requirements-models.txt
 ```
 
-For a comparison, provide fiscal years in increasing order. The operands come from separate original filings.
-
-```json
-{"query":"Revenue growth","ticker":"MSFT","fiscal_years":[2024,2025],"as_of":"2025-08-01"}
-```
-
-Use `year` or `fiscal_year` for one year. Always send a ticker and explicit period. The supported question language covers consolidated revenue, cost of revenue, operating income, net income, basic and diluted EPS, total assets, cash from operations and signed cash flow for additions to property and equipment. The two formulas are revenue growth and operating cash flow less capex. The parser intentionally rejects unsupported qualifiers, ambiguous questions, unrecognized company names, segment facts and other formulas.
-
-Only `verified` responses contain an answer. Values are decimal strings. Each evidence object records issuer, fiscal year, accession, source digest, revision, URL fragment, HTML path, statement, row, column span, context, concept, unit, sign and scale. References in the answer use the order of the evidence array. Check the status before displaying the answer. Do not substitute zeros for missing values.
-
-| Outcome | Client action |
+| Environment variable | Purpose |
 |---|---|
-| `verified` | Show the value, unit, calculation and all source references. |
-| `clarify` | Ask for the missing or conflicting input. |
-| `abstain` | Explain the missing data or unsupported question. |
-| `needs_review` | Withhold the value and escalate to a qualified reviewer. A review queue is not implemented yet. |
-| HTTP error or SSE `error` | Discard partial UI state. No answer is available. |
+| `FINRAG_DATA_DIR` | Private storage directory. Defaults to `.finrag`. |
+| `FINRAG_BGE_PATH` | Local BGE model directory for ingestion and search. |
+| `FINRAG_RERANKER_PATH` | Optional local MiniLM directory. Required for the original-document verification run. |
+| `FINRAG_READER_KEY` | Reader bearer secret. Use at least 32 random characters. |
+| `FINRAG_ADMIN_KEY` | Separate bearer secret for ingestion. |
+| `EDGAR_IDENTITY` | Name or organization and monitored email for live SEC requests. Sent to the SEC in the User-Agent header. |
 
-The inline parser is deliberately narrow. It requires recognizable English cover facts, U.S. GAAP concepts, compatible statement headings and row labels, USD units, unique fact IDs and a matching consolidated context. This is a subset of inline XBRL. An unsupported layout can result in abstention even if a person can read the value. A verification status describes the service's evidence checks on the active source. It does not certify the authenticity of an input document.
-
-## Offline acceptance checks
-
-The tests use abbreviated synthetic HTML and the audited accession metadata. Source snippets and fixture IDs are local test data. **Do not treat their generated URL fragments as live SEC citations.** The original [28-case contract](tests/fixtures/acceptance.json) is used only by tests. The normal test run uses a tiny test encoder. For a real offline embedding and reranking run, install `requirements-models.txt`, set both local model paths described above and run the commands below. All tests block outbound Python socket connections except loopback.
+The following PowerShell example generates temporary keys for one local session. Set the model paths first. To use existing verified snapshots from the original-document replay, set `FINRAG_DATA_DIR` to `.finrag/originals`.
 
 ```powershell
-$env:HF_HUB_OFFLINE = "1"
-$env:TRANSFORMERS_OFFLINE = "1"
-$env:FINRAG_TEST_USE_BGE = "1"
-$env:FINRAG_TEST_OUTPUT = "$env:TEMP/finrag-test-responses.json"
-./.venv/Scripts/python.exe -X utf8 -m pytest -q
-./.venv/Scripts/ruff.exe check api.py pipeline.py utils.py finrag tests
+$env:FINRAG_READER_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
+$env:FINRAG_ADMIN_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
+$env:EDGAR_IDENTITY = Read-Host "SEC contact name and email"
+python -m uvicorn api:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-[Verification record and remaining gates](VERIFICATION.md)
+Use one worker, keep the service on loopback and consult the [SEC fair access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data). Ingestion runs synchronously and can take several minutes on CPU. The local API documentation is available at [localhost:8000/docs](http://127.0.0.1:8000/docs).
 
-## Recovery
+## API examples
 
-Each successful ingestion returns a revision. Keep an operator log of known-good revisions. To roll back offline, open `finrag.store.Store` with the same data directory and call `restore(revision)`. It revalidates the source and both indexes in a transaction. To remove a filing from search, call `deactivate(ticker, year)`. Prior versions remain in the local database for recovery. Deactivation is not a destructive erasure or a retention policy.
+Use the Python client below in a second shell configured with the same reader and admin keys to ingest two filings, search one and request the annual comparison. Each successful ingestion returns a revision. Inspect the response status before presenting an answer.
+
+```python
+import os
+import httpx
+
+def post(path, payload, role="READER"):
+    token = os.environ[f"FINRAG_{role}_KEY"]
+    response = httpx.post(
+        f"http://127.0.0.1:8000/{path}",
+        headers={"Authorization": f"Bearer {token}"},
+        json=payload,
+        timeout=1800,
+    )
+    response.raise_for_status()
+    return response.json()
+
+for year in (2024, 2025):
+    print(post("ingest", {"ticker": "MSFT", "year": year}, "ADMIN")["revision"])
+
+hits = post("search", {
+    "query": "Revenue and operating margin", "ticker": "MSFT", "year": 2025, "top_k": 3
+})
+for hit in hits["chunks"]:
+    print(hit["text"], hit["link_scope"], hit["url"], hit["locator"])
+
+result = post("query", {
+    "query": "Revenue growth", "ticker": "MSFT", "fiscal_years": [2024, 2025]
+})
+if result["status"] == "verified":
+    print(result["answer"])
+    for item in result["evidence"]:
+        print(item["statement"], item["row"], item["url"])
+else:
+    print(result["status"], result["reason"])
+```
+
+| Route | Access | Behavior |
+|---|---|---|
+| `GET /health` | Public | Process liveness |
+| `GET /ready` | Public | 503 until a validated snapshot is active |
+| `POST /ingest` | Admin | Select and index one original 10-K |
+| `POST /search` | Reader | Return passages for one issuer and year, optionally reranked |
+| `POST /query` | Reader | Return a supported numerical result or a reason for withholding it |
+| `POST /query/stream` | Reader | Send progress, a completed result or error, then done via SSE |
+
+Use `year` or `fiscal_year` for one period and `fiscal_years` in ascending order for a comparison. Optional `as_of` uses an ISO calendar date. An EPS question must specify basic or diluted. A `clarify` response requests missing input, `abstain` indicates unsupported or unavailable evidence, and `needs_review` requires human attention. Treat HTTP and stream errors as unavailable answers.
+
+## Operations and limitations
+
+This is a breaking change from the original hybrid RAG prototype. Rebuild old indexes from original documents in a new directory. Legacy Qdrant, pickle, generation and cache routes are incompatible. Changing the embedding model or parser revision requires a fresh index.
+
+Keep a private backup of the SQLite database and a record of known-good revisions. With the service stopped, `Store(directory).restore(revision)` revalidates and activates a prior snapshot. `deactivate(ticker, year)` removes it from active search and retains history. Both operations are in [finrag/store.py](finrag/store.py).
+
+The current deployment has two shared roles for a single trust domain. Indexes are rebuilt in memory during search. There is no tenant isolation, analyst review queue, guaranteed throughput or independent financial certification. The regression set covers four specific filings. Unsupported layouts and questions may be declined. Review the [release gates](VERIFICATION.md) before exposing the service to customers.

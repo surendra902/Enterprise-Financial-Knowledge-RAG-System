@@ -14,7 +14,7 @@ import numpy as np
 from .filings import Filing, FilingError, digest, validate
 from .search import Chunk, HybridIndex, chunks
 
-PARSER = "sec-inline-v1"
+PARSER = "sec-inline-v2"
 
 
 @dataclass(frozen=True)

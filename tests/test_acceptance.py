@@ -77,7 +77,7 @@ def resolve(item, raw):
     assert fact in row[1].iterdescendants()
     table = next(row.iterancestors("table"))
     assert table.getprevious().text == item["statement"]
-    assert fact.getroottree().getpath(fact) == item["locator"]
+    assert root.xpath(item["locator"]) == [fact]
     matches = [
         k
         for k, f in CONTRACT["facts"].items()

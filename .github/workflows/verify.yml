@@ -13,5 +13,7 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
-      - run: ruff check api.py pipeline.py utils.py finrag tests
+      - run: python verification/check_financial_evidence.py
+      - run: ruff check api.py pipeline.py utils.py finrag tests verification
+      - run: ruff format --check api.py pipeline.py utils.py finrag tests verification
       - run: git diff --exit-code

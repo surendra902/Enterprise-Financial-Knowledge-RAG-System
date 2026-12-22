@@ -61,6 +61,22 @@ def text(el):
     return " ".join("".join(el.itertext()).split())
 
 
+def hidden(node):
+    for el in (node, *node.iterancestors()):
+        if el.tag in {"ix:header", "ix:hidden", "script", "style", "noscript", "template"}:
+            return True
+        style = re.sub(r"\s+", "", el.get("style", "").lower())
+        if el.get("hidden") is not None or "display:none" in style or "visibility:hidden" in style:
+            return True
+    return False
+
+
+def locator(node):
+    # lxml's HTML parser preserves the colon in tag names without binding an XML prefix.
+    path = node.getroottree().getpath(node)
+    return re.sub(r"/([\w.-]+:[\w.-]+)", r"/*[name()='\1']", path)
+
+
 def cover(body: bytes):
     values = {}
     for el in tree(body).iter():

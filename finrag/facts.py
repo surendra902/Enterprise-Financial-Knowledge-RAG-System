@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import date
 from decimal import Decimal
 
-from .filings import FilingError, text, tree
+from .filings import FilingError, hidden, locator, text, tree
 from .store import Snapshot
 
 # Each permitted concept also requires a compatible, visible financial statement row.
@@ -62,7 +62,8 @@ def statement_name(table, metric):
     kind = "balance" if metric == "assets" else "cash" if metric in ("ppe", "cfo") else "income"
     # Only accept a recognizable heading adjacent to this table, never a different statement.
     for prefix in [table, *list(table.iterancestors())[:2]]:
-        for i, sibling in enumerate(prefix.itersiblings(preceding=True)):
+        siblings = (s for s in prefix.itersiblings(preceding=True) if isinstance(s.tag, str))
+        for i, sibling in enumerate(siblings):
             if i >= 6 or sibling.tag == "table":
                 break
             name = text(sibling).strip().rstrip(":")
@@ -221,11 +222,7 @@ class Facts:
             statement = statement_name(table, metric)
             if not statement:
                 continue
-            if any(
-                a.tag in ("ix:header", "ix:hidden", "script", "style")
-                or "display:none" in a.get("style", "").lower().replace(" ", "")
-                for a in [node, *node.iterancestors()]
-            ):
+            if hidden(node):
                 continue
             label = next((text(c).rstrip(":") for c in row.iterchildren("th", "td") if text(c)), "")
             if not re.fullmatch(row_pattern, label, re.I):
@@ -260,7 +257,7 @@ class Facts:
                     "accession": filing.accession,
                     "filed": filing.filed,
                     "url": filing.url + "#" + anchor,
-                    "locator": node.getroottree().getpath(node),
+                    "locator": locator(node),
                     "revision": self.snap.revision,
                     "document_sha256": filing.sha256,
                 }

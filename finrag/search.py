@@ -14,7 +14,7 @@ import numpy as np
 from qdrant_client import QdrantClient, models
 from rank_bm25 import BM25Okapi
 
-from .filings import Filing, FilingError, digest, text, tree
+from .filings import Filing, FilingError, digest, hidden, locator, text, tree
 
 
 @dataclass(frozen=True)
@@ -25,15 +25,33 @@ class Chunk:
     locator: str
     url: str
     is_table: bool
+    link_scope: str
 
 
 def chunks(filing: Filing, body: bytes):
     root = tree(body)
-    for node in list(root.iter("ix:header", "ix:hidden", "script", "style", "noscript")):
-        node.drop_tree()
+    # Preserve the original DOM so every XPath resolves against the actual response.
+    counts = Counter(n.get("id") for n in root.iter() if n.get("id"))
+
+    def anchor_id(node):
+        ident = node.get("id")
+        if ident and counts[ident] == 1 and not hidden(node):
+            return ident
+        return None
+
+    section_anchor = None
     section = "Cover"
     parts = []
     for el in root.iter("h1", "h2", "h3", "h4", "p", "div", "tr", "li"):
+        if hidden(el):
+            continue
+        own = anchor_id(el)
+        if (
+            own
+            and el.tag in {"p", "div", "h1", "h2", "h3", "h4"}
+            and next(el.iterancestors("tr"), None) is None
+        ):
+            section_anchor = own
         row = el.tag == "tr"
         if not row and any(a.tag in ("tr", "p", "li") for a in el.iterancestors()):
             continue
@@ -54,19 +72,26 @@ def chunks(filing: Filing, body: bytes):
             continue
         if not row and len(value) < 150 and re.match(r"^item\s+\d+[a-z]?\b", value, re.I):
             section = value
-        path = el.getroottree().getpath(el)
-        anchor = el.get("id") or next(
-            (a.get("id") for a in el.iterancestors() if a.get("id")), None
-        )
+        path = locator(el)
+        anchor = own or next((ident for n in el.iterdescendants() if (ident := anchor_id(n))), None)
+        scope = "block"
+        if not anchor:
+            anchor = next((ident for a in el.iterancestors() if (ident := anchor_id(a))), None)
+            scope = "container"
+        if not anchor:
+            anchor = section_anchor
+            scope = "section" if anchor else "document"
         link = filing.url + ("#" + quote(anchor, safe="") if anchor else "")
         # Keep rows intact. Only split long narrative blocks.
         words = value.split()
         starts = [0] if row else range(0, len(words), 192)
         for start in starts:
             chunk_text = value if row else " ".join(words[start : start + 224])
-            locator = f"{path}@{start}"
-            chunk_id = digest(f"{filing.accession}/{filing.sha256}/{locator}/{chunk_text}".encode())
-            parts.append(Chunk(chunk_id, chunk_text, section, locator, link, row))
+            location = f"{path}@{start}"
+            chunk_id = digest(
+                f"{filing.accession}/{filing.sha256}/{location}/{chunk_text}".encode()
+            )
+            parts.append(Chunk(chunk_id, chunk_text, section, location, link, row, scope))
             if row or start + 224 >= len(words):
                 break
     if not parts:
