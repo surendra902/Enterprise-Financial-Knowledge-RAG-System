@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FinRAG | Financial evidence review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e38;background:#f4f7f8;font:15px/1.5 system-ui,sans-serif}
+header{background:#102c39;color:white}header div,main{max-width:1240px;margin:auto;padding:24px 4%}
+header div,.tools,.metrics,.summary{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+strong{color:#087058}header b{font-size:21px;letter-spacing:.2px}header span,small{font-size:13px;color:#b6d3d7}
+h1{margin:8px 0 2px;font-size:clamp(24px,4vw,36px);letter-spacing:-1px}p{margin:6px 0 18px;color:#526571}
+.metrics{align-items:stretch;margin:22px 0}.metrics article{flex:1;min-width:255px;border-left:4px solid #19816a;padding:12px 18px;background:white}
+.metrics strong{font-size:24px;display:block}.metrics small,td small{display:block;color:#536975}
+.tools{justify-content:flex-start;margin:18px 0}select,input,button{border-radius:5px;border:1px solid #b5c6cd;background:white;color:inherit;padding:10px;font:inherit;max-width:100%}
+button{color:white;background:#085f57;border-color:#085f57;cursor:pointer;margin-left:auto}button:hover{background:#134c44}
+a{color:#056286;text-underline-offset:3px}.grid{overflow:auto;border-radius:8px;border:1px solid #d4dfe3;background:white}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:13px 12px;border-bottom:1px solid #e1eaec}th{background:#e8eff1}
+td:nth-child(3),th:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}td:nth-child(3){font-weight:650}
+td:first-child,td:nth-child(3),td:nth-child(4){white-space:nowrap}td select{font-size:13px;padding:7px}
+td details{max-width:295px;overflow-wrap:anywhere;font-size:12px;color:#526571}summary{cursor:pointer}
+tr:hover{background:#f4faf9}input[type=search]{min-width:235px}input.note{width:155px;font-size:13px;padding:7px}
+.summary{font-size:13px;margin:0 0 8px}.summary span{color:#536975}
+@media(max-width:660px){.tools{gap:8px}button,input[type=search]{width:100%}header div{gap:5px}}
+</style>
+<header><div><b>FinRAG</b><span>SEC FILINGS &nbsp; / &nbsp; FINANCIAL REVIEW</span></div></header>
+<main>
+<h1>Financial evidence review</h1>
+<p>Open each original cell and its SEC statement. Record your findings, then export them before you close this page. Notes stay in this tab.</p>
+<div class="metrics">
+<article>Microsoft revenue growth<strong id="growth"></strong><small id="growthMath"></small></article>
+<article>FY2025 cash flow less capital spending<strong id="cash"></strong><small id="cashMath"></small></article>
+<article>Human review<strong id="pending" aria-live="polite"></strong><small>Automated checks are recorded separately.</small></article>
+</div>
+<div class="tools">
+<select aria-label="Filing" id="filing"><option value="">All four filings</option></select>
+<input type="search" id="filter" aria-label="Filter by metric" placeholder="Filter by metric or concept">
+<select aria-label="Review status" id="state"><option value="">All review states</option><option>Pending</option><option>Confirmed</option><option>Exception</option></select>
+<button type="button" id="download">Export all rows to CSV</button>
+</div>
+<div class="summary"><b id="count" aria-live="polite"></b><span>USD millions except earnings per share · Parentheses indicate an outflow</span></div>
+<div class="grid"><table>
+<thead><tr><th>Filing</th><th>Metric</th><th>As printed</th><th>SEC sources</th><th>Human review</th><th>Reviewer notes</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p>Review status and notes are local annotations. Exporting a CSV does not change the underlying evidence or authorize a release.</p>
+</main>
+<script type="application/json" id="facts"><!-- FINRAG_DATA --></script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const records = JSON.parse(byId("facts").textContent).map(r => ({...r, review:"Pending", note:""}));
+const lookup = id => records.find(r => r.id===id);
+for (const value of new Set(records.map(r=>r.filing))) byId("filing").add(new Option(value,value));
+function node(root,tag,label=""){
+  const el=document.createElement(tag);el.textContent=label;root.append(el);return el;
+}
+function link(parent,text,url){
+  const a=node(parent,"a",text);a.href=url;a.target="_blank";a.rel="noreferrer noopener";
+}
+const old=lookup("M24_revenue"), current=lookup("M25_revenue"), cfo=lookup("M25_cfo"), capex=lookup("M25_ppe");
+const den=BigInt(old.value), num=10000n*(BigInt(current.value)-den);
+const rounded=(2n*num+den)/(2n*den);
+byId("growth").textContent=String(rounded/100n)+"."+String(rounded%100n).padStart(2,"0")+"%";
+byId("cash").textContent="$"+(BigInt(cfo.value)+BigInt(capex.value)).toLocaleString("en-US")+" million";
+function operands(id,one,two,formula){
+  const box=byId(id);box.textContent=formula+" · ";link(box,one.amount,one.source);
+  box.append(" and ");link(box,two.amount,two.source);
+}
+operands("growthMath",current,old,"FY2025 vs FY2024");
+operands("cashMath",cfo,capex,"Operating cash plus signed outflow");
+function draw(){
+  const rows=byId("rows");rows.replaceChildren();
+  const term=byId("filter").value.toLowerCase().trim();
+  for(const r of records){
+    if(byId("filing").value && byId("filing").value!==r.filing) continue;
+    if(byId("state").value && byId("state").value!==r.review) continue;
+    if(!(r.row+" "+r.concept).toLowerCase().includes(term)) continue;
+    const tr=node(rows,"tr");
+    node(node(tr,"td",r.filing),"small",r.period);
+    const detail=node(node(tr,"td",r.row),"details");
+    node(detail,"summary",r.statement);
+    node(detail,"div",r.concept);node(detail,"div",r.context);
+    node(node(tr,"td",r.amount),"small",r.unit);
+    const refs=node(tr,"td");link(refs,"p. "+r.page,r.source);refs.append(" · ");link(refs,"Table",r.rendered);
+    const select=node(node(tr,"td"),"select");
+    select.setAttribute("aria-label",r.id+" review");
+    for(const status of ["Pending","Confirmed","Exception"]) select.add(new Option(status,status));
+    select.value=r.review;select.onchange=()=>{r.review=select.value;draw()};
+    const note=node(node(tr,"td"),"input");note.className="note";note.value=r.note;
+    note.placeholder="Add a note";note.setAttribute("aria-label",r.id+" note");note.oninput=()=>{r.note=note.value};
+  }
+  byId("pending").textContent=records.filter(r=>r.review==="Pending").length+" of "+records.length+" pending";
+  byId("count").textContent=rows.children.length+" figures shown";
+}
+for(const id of ["filing","state","filter"]) byId(id).oninput=draw;
+byId("download").onclick=()=>{
+  const columns=Object.keys(records[0]);
+  function encode(value){
+    const text=/^\s*[=+@-]/.test(value) && !/^-?\d+(\.\d+)?$/.test(value) ? "'"+value : value;
+    return '"'+text.replaceAll('"','""')+'"';
+  }
+  const lines=[columns.join(","),...records.map(r=>columns.map(k=>encode(r[k])).join(","))];
+  const handle=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=handle;a.download="finrag-review.csv";a.click();setTimeout(()=>URL.revokeObjectURL(handle),1000);
+};
+draw();
+</script>
+</html>

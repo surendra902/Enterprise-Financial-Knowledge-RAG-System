@@ -1,38 +1,50 @@
-# Financial evidence and offline verification · 22 December 2026
+# Verification record · 22 December 2026
 
-**All 20 figures matched the original SEC filings. Both calculated answers matched the recomputed results. The commercial pilot remains on hold.** See the [financial review](verification/FINANCIAL_REVIEW.md) for the evidence, arithmetic and remaining checks. The application code remains at revision `2910abe` on `codex/verified-finrag`. No data was published to GitHub.
+**The four original filings passed the technical evidence checks. Independent financial review remains open.** This record covers an internal research pilot. It makes no claims about broader accuracy, customer readiness or investment suitability.
 
-## Financial review
+[20 original citations](verification/ORIGINALS.md) · [Arithmetic review](verification/FINANCIAL_REVIEW.md) · [Reproduction runbook](verification/README.md) · [Source hashes, contexts and locators](verification/originals.json)
 
-The online review compared each original 10-K statement with the SEC's rendering of its XBRL. It found three synthetic tag mismatches and no discrepancies in amounts or formulas. The corrected synthetic documents passed the API assertions against the SEC concepts. The [observations](verification/sec_evidence.json) and [register](verification/review.csv) can be checked offline with `python verification/check_financial_evidence.py`. No personal contact details or project files were sent to the SEC.
+## Original 10-K replay
 
-## Offline engineering tests
+The authenticated ingestion route retrieved SEC submissions metadata and full original inline HTML using a declared SEC contact. Project files and API credentials stayed local. The app verified fiscal focus, issuer, form and period before indexing each document with local BGE embeddings, BM25 and Qdrant. A fresh app instance reopened the database and passed readiness and bounded search checks with and without MiniLM.
 
-- Replayed the original corpus and behavior checks on the untouched audit checkout. Reproduced incorrect year selection, stale sparse records, invalid EPS scaling, uncited output, errors reaching the cache stub and misleading evaluation scores.
-- Verified the API boundary first, then the filing selector, atomic search publication, restart and rollback. Tested the real local BGE and MiniLM path before enabling numerical answers. Confirmed the acceptance harness failed on the empty answer path before implementing the facts route.
-- Final model-enabled run on Windows with CPython 3.11.15, CPU PyTorch, local BGE and MiniLM. **116 passed, 0 failed, 0 skipped**. The four synthetic annual documents went through authenticated ingestion with BGE, Qdrant and BM25. A separate smoke test scored an identified revenue row with MiniLM. The engineering tests used no generator, semantic answer cache or live SEC access. [Test results](verification/tests.xml)
-- Prior checkpoint at `4e35945` used a clean source archive with a separate virtual environment, installed offline from local wheels using `requirements-dev.txt`. The dependency check passed. **99 passed, 1 skipped**. The optional model test was skipped because these model paths and weights were deliberately excluded. Ruff lint and formatting checks passed. GitHub Actions has been configured but was not run remotely.
-- Reused the prior audit's [unchanged contract](tests/fixtures/acceptance.json). All 28 requests passed both normal and streaming API checks. The original external audit scorer reported **28 cases, 0 mismatches** on the [normalized outputs](verification/responses.json). The inputs yielded 20 reported figures, two calculations, four clarifications and two abstentions. No answer key is supplied to the application.
+| Filing | Delivered bytes | Search passages | Document IDs | Search anchors | Financial facts |
+|---|---:|---:|---:|---:|---:|
+| [Microsoft FY2024](https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm) | 6,861,030 | 2,254 | 2,381 | 692 | 9 |
+| [Microsoft FY2025](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm) | 8,158,186 | 2,085 | 2,363 | 686 | 9 |
+| [Apple FY2024](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) | 1,503,899 | 1,246 | 1,453 | 519 | 1 |
+| [Alphabet FY2024](https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm) | 2,528,463 | 2,156 | 2,265 | 748 | 1 |
+| **Total** | **19,051,578** | **7,741** | **8,462** | **2,645** | **20** |
 
-| Checks | Count | Main assertions |
+All 20 SEC URLs returned HTTP 200 across the four original documents, four filing detail pages, four cover reports and eight rendered financial statements. The primary documents matched the bytes in the SQLite snapshots on a second download. Hashes refer to the full delivered responses, including any SEC-added scripts.
+
+The original Microsoft FY2024 net income lookup initially failed on an HTML comment preceding another statement. The parser now skips non-element siblings while keeping the statement boundary check. Search indexing preserves the input DOM for reproducible paths. The previous fixture review also corrected three synthetic US GAAP tags without changing any answer.
+
+### API and evidence checks
+
+- **28 of 28** requests matched the [unchanged regression contract](tests/fixtures/acceptance.json) on both regular and streaming endpoints through HTTPX's ASGI transport. The original audit scorer found zero mismatches in the normalized responses. The 20 reported amounts, two derived amounts, four clarification requests and two abstentions match the saved [outputs](verification/responses.json).
+- **24 citation occurrences** cover the 20 original facts plus four repeated operands. Each citation matched its original filing, source digest, HTML path, inline ID, row, column, issuer, period, unit, scale, signed result and XBRL concept. A separate XML parse verified the contexts and units. The SEC renderings are another view of the same filings.
+- **20 of 20 visible targets** resolved in Chromium. The browser used the exact captured bytes at the original URLs, blocked outside resources and disabled scripts. Every cited financial fragment selected one visible fact in the viewport. Browser and XML document IDs agree. This is a point-in-time check, with no guarantee of future URL availability.
+- **7,741 of 7,741** search locations resolved to their stored content. All 2,645 distinct search fragments were present once in their respective documents. For 114 passages the filing supplies no suitable fragment. Those links open the document and include the exact HTML path and word offset in the result. The search checks establish integrity. Retrieval quality needs a separate benchmark.
+
+## Offline engineering suite
+
+Windows, CPython 3.11, CPU PyTorch, local BGE and MiniLM. **122 passed, 0 failed, 0 skipped.** [JUnit results](verification/tests.xml). The [GitHub Actions run](https://github.com/surendra902/Enterprise-Financial-Knowledge-RAG-System/actions/runs/51027858818) passed 121 tests and skipped the optional local-model test. The suite blocks external connections and uses abbreviated fixtures for its API tests. Live SEC verification is a separate run.
+
+| Checks | Count | Coverage |
 |---|---:|---|
-| Filing identity | 18 | Both listing orders, late submission, January boundary, four accessions, mock history lookup, cutoff, missing records and amendments |
-| Storage | 5 | Atomic replay, removal, source parity, simulated interruption, corruption, rollback and issuer isolation |
-| API and integration | 7 | Roles, startup, ingestion, readiness, restart, no raw generation, no partial output |
-| Real model smoke | 1 | BGE produced 384 dimensions and MiniLM ranked the intended table row first |
-| Financial cases | 28 | Value, period, units, references, formulas, statuses and matching SSE output |
-| Negative cases | 30 | Invalid scales, malformed amount, currency, scope, period, conflicts, invalid anchors, incorrect formula and altered output |
-| Scoring | 11 | Exact numeric semantics, independent evidence labels, duplicate and missing label checks |
-| Financial review | 16 | Offline reconciliation, exact fraction check, changed cells, periods, units, formula inputs, duplicated and missing records |
+| Filing identity | 18 | Period, accessions, cutoff, conflicts and amendments |
+| Storage | 5 | Atomic replay, parity, interruption, corruption and rollback |
+| API and integration | 7 | Roles, ingestion, readiness, restart and output handling |
+| Real model smoke | 1 | BGE dimensions and ranking a target row with MiniLM |
+| Financial cases | 28 | Amounts, periods, units, references, formulas and SSE |
+| Negative cases | 30 | Wrong scales, malformed values, conflicts and invalid outputs |
+| Scoring | 11 | Typed scoring, duplicate and missing label checks |
+| Financial review | 16 | Recalculation, exact fraction checks and deliberate evidence changes |
+| Original markup regressions | 6 | Comments, hidden facts, duplicate IDs, link scope and exact paths |
 
-## Next gate
+## Release decision
 
-The original pages were read through public web views. No full primary HTML was available locally. Direct EDGAR transport remains unverified after an earlier HTTP 403. Keep the next phase on hold.
-
-1. Run the parser on the four unmodified primary documents with corresponding submissions metadata. Confirm original context IDs, source hashes, exact URLs, visible cells, actual acceptance times and end-to-end behavior. Verify direct transport separately.
-2. Obtain independent financial sign-off on the [20 original cells](verification/review.csv), their links, the inputs and results of both formulas. Recheck the six non-answer decisions with the product owner.
-3. Confirm code, dataset and model commercial rights. The former generator is not in the pilot serving path. Complete the blinded benchmark and deployment gates in the market-readiness plan before customer access.
-
-## Migration notes
-
-This is a breaking private-pilot branch. Search returns references through `/search`. The query routes cover only the declared numerical questions. The old generation, cache admin, heuristic table parser and unlabelled evaluation paths are retired here. The original implementation and data remain available at the baseline revision. The local store rebuilds search views per request and ingestion runs synchronously. The initial auth model provides two bearer roles within one deployment. It does not implement end-user identity, multiple tenants, a review queue, a UI, audit exports or production monitoring. No latency, usage or savings claims have been validated.
+1. An independent reviewer must still confirm the [20 original facts](verification/ORIGINALS.md) and both calculations. Product review of the six non-answer decisions is pending. The local annotation tool leaves every row pending until a reviewer acts.
+2. A broader blinded benchmark, measured retrieval quality, latency, model and dataset rights, and operational security need separate evidence before customer access. No commercial license or external review is implied.
+3. This branch changes API responses and retires legacy generation, semantic caching, bundled indexes and unlabelled scoring. Use a new private data directory. Search rebuilds both indexes per request. Ingestion is synchronous. There is no deployed identity provider, tenant isolation, persistent review queue or production monitoring.

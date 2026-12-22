@@ -1,6 +1,6 @@
 # Verification runbook
 
-There are three checks. CI runs the first one. The original-document checks need a local model installation and public SEC access. They never run automatically on a pull request.
+There are three checks. CI runs the first one and checks the saved register. The original-document checks need a local model installation and public SEC access. They never run automatically on a pull request.
 
 ## 1. Offline regression suite
 
@@ -8,7 +8,10 @@ There are three checks. CI runs the first one. The original-document checks need
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python verification/check_financial_evidence.py
+python -m verification.register
 ```
+
+The register command checks the [saved evidence](originals.json) and renders a local review page at `.finrag/financial-review.html`. Its CSV export captures human annotations separately from the recorded automated results.
 
 The tests use shortened synthetic inline documents. Their example IDs exist only in those test documents. The separate [financial review](FINANCIAL_REVIEW.md) records the statement pages and reconciles all 20 amounts from other statement components. The [contract](../tests/fixtures/acceptance.json) specifies both calculations, evidence order and six non-answer outcomes.
 
@@ -50,8 +53,11 @@ Use a local Playwright installation with Chromium. Run these commands from the p
 python -m pip install playwright
 python -m playwright install chromium
 python -m verification.browser_anchors
+python -m verification.check_review_page
 ```
 
 The browser receives the exact previously fetched HTML at the original document URL using local request interception. Scripts and external resources are disabled. The browser resolves each numerical URL fragment to a single visible `:target` in the viewport and matches the concept, context and displayed digits. It counts every indexed search anchor in the browser DOM. The result is `browser-audit.json`. This isolates browser navigation from repeated SEC downloads.
+
+The final command also exercises the saved review page in Chromium. It checks the desktop and mobile layouts, original links, both calculations, search filters, review status and CSV export.
 
 Keep the raw HTML, model files, database, headers, temporary credentials and contact address private. Only publish reviewed evidence metadata. A passing report covers this specific regression set and does not constitute independent financial sign-off.

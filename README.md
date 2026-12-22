@@ -8,7 +8,7 @@ FinRAG helps analysts search annual reports and check financial answers against 
 
 **Scope** · Single-team research pilot · Original US GAAP 10-Ks · USD · Local model inference
 
-[Evidence and limitations](VERIFICATION.md) · [Financial review](verification/FINANCIAL_REVIEW.md) · [Reproduce the checks](verification/README.md) · [API examples](#api-examples)
+[20 original citations](verification/ORIGINALS.md) · [Evidence and limitations](VERIFICATION.md) · [Financial review](verification/FINANCIAL_REVIEW.md) · [Reproduce the checks](verification/README.md) · [API examples](#api-examples)
 
 ## Example research question
 
@@ -20,6 +20,24 @@ FinRAG helps analysts search annual reports and check financial answers against 
 | Microsoft FY2025 | $281,724 million | [Annual income statement, p. 50](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb) |
 
 **14.93% growth** follows from `100 × (281724 − 245122) ÷ 245122`, rounded half up to two decimal places. The response includes both original filings, their SHA-256 digests, the source fragments, periods, units and the ordered operands.
+
+## What passed on the original filings
+
+| Coverage | Recorded result |
+|---|---|
+| Original SEC 10-Ks | Microsoft FY2024 and FY2025, Apple FY2024, Alphabet FY2024 |
+| Source fidelity | All four indexed files matched a second SEC download byte for byte |
+| Statement citations | 20 unique source cells and four repeated formula operands verified |
+| API replay | 28 of 28 cases matched on both JSON and SSE routes |
+| Search evidence | 7,741 passage locations and 2,645 distinct search anchors checked |
+
+These results cover a defined regression set. See the [exact citations](verification/ORIGINALS.md) and [raw verification metadata](verification/originals.json). Independent financial sign-off is still pending.
+
+## Review the evidence locally
+
+Run `python -m verification.register` from a checkout with Python 3.11. It checks the saved evidence and builds `.finrag/financial-review.html` using only the standard library. Open it to filter by filing, inspect a source, record exceptions and export all rows to CSV. The page keeps edits in memory until it closes. No model or SEC credentials are needed to review the saved results.
+
+![FinRAG local financial review with annual figures, SEC links, reviewer notes and CSV export](docs/financial-review.png)
 
 ## How it works
 
@@ -76,7 +94,7 @@ python -m pip install -r requirements-models.txt
 | `FINRAG_ADMIN_KEY` | Separate bearer secret for ingestion. |
 | `EDGAR_IDENTITY` | Name or organization and monitored email for live SEC requests. Sent to the SEC in the User-Agent header. |
 
-The following PowerShell example generates temporary keys for one local session. Set the model paths first. To use existing verified snapshots from the original-document replay, set `FINRAG_DATA_DIR` to `.finrag/originals`.
+The following PowerShell example generates temporary keys for one local session. Start the client shell from that session before launching the server if you want it to inherit the same keys. Set the model paths first. To use existing verified snapshots from the original-document replay, set `FINRAG_DATA_DIR` to `.finrag/originals`.
 
 ```powershell
 $env:FINRAG_READER_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"

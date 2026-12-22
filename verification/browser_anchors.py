@@ -7,6 +7,7 @@ from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 from playwright.sync_api import sync_playwright
 
@@ -32,6 +33,15 @@ def verify_page(browser, url, raw, targets, citations):
             }
             return ids;
         }""")
+        xml_ids = [
+            element.get("id") for element in ElementTree.fromstring(raw).iter() if element.get("id")
+        ]
+        if (
+            len(xml_ids) != len(counts)
+            or set(xml_ids) != counts.keys()
+            or any(count != 1 for count in counts.values())
+        ):
+            raise ValueError("XML and browser ID sets disagree")
         if any(counts.get(key) != 1 for key in targets):
             raise ValueError("Missing or duplicate browser fragment")
         for fid, fact in citations.items():
