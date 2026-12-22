@@ -3,3 +3,16 @@ __pycache__/
 *$py.class
 .DS_Store
 Thumbs.db
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.coverage
+.finrag/
+qdrant_db/
+bm25_index.pkl
+*.sqlite*
+*.pkl
+models/
