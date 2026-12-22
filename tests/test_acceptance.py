@@ -20,6 +20,9 @@ from pipeline import FinRAG
 CONTRACT = json.loads(
     (Path(__file__).parent / "fixtures" / "acceptance.json").read_text(encoding="utf8")
 )
+SEC = json.loads(
+    (Path(__file__).parents[1] / "verification" / "sec_evidence.json").read_text(encoding="utf8")
+)["documents"]
 CASES = CONTRACT["cases"]
 
 
@@ -85,6 +88,8 @@ def resolve(item, raw):
         )
     ]
     assert len(matches) == 1, item
+    metric = matches[0].removeprefix(doc_id + "_")
+    assert item["concept"] == SEC[doc_id]["facts"][metric]["concept"]
     return matches[0]
 
 

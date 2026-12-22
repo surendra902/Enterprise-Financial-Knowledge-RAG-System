@@ -1,0 +1,411 @@
+{
+  "review_date": "2026-12-22",
+  "documents": {
+    "M24": {
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "fy": 2024,
+      "period_end": "2024-06-30",
+      "filed": "2024-07-30",
+      "accession": "0000950170-24-087843",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm",
+      "accepted_as_displayed": "2024-07-30 16:06:22",
+      "cover": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/R1.htm",
+      "form": "10-K",
+      "amended": false,
+      "focus": "FY",
+      "primary_column": 1,
+      "rendered_column": 1,
+      "reports": {
+        "R2": {
+          "statement": "Income statements",
+          "page": 56,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/R2.htm"
+        },
+        "R4": {
+          "statement": "Balance sheets",
+          "page": 58,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/R4.htm"
+        },
+        "R6": {
+          "statement": "Cash flows statements",
+          "page": 59,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/R6.htm"
+        }
+      },
+      "facts": {
+        "revenue": {
+          "report": "R2",
+          "row": "Total revenue",
+          "printed": "245,122",
+          "rendered_row": "Revenue",
+          "rendered": "245,122",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "cost_of_revenue": {
+          "report": "R2",
+          "row": "Total cost of revenue",
+          "printed": "74,114",
+          "rendered_row": "Cost of revenue",
+          "rendered": "74,114",
+          "concept": "us-gaap:CostOfGoodsAndServicesSold",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "operating_income": {
+          "report": "R2",
+          "row": "Operating income",
+          "printed": "109,433",
+          "rendered_row": "Operating income",
+          "rendered": "109,433",
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "net_income": {
+          "report": "R2",
+          "row": "Net income",
+          "printed": "88,136",
+          "rendered_row": "Net income",
+          "rendered": "88,136",
+          "concept": "us-gaap:NetIncomeLoss",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "eps_basic": {
+          "report": "R2",
+          "row": "Earnings per share / Basic",
+          "printed": "11.86",
+          "rendered_row": "Basic",
+          "rendered": "11.86",
+          "concept": "us-gaap:EarningsPerShareBasic",
+          "unit": "USD/share",
+          "period_type": "annual"
+        },
+        "eps_diluted": {
+          "report": "R2",
+          "row": "Earnings per share / Diluted",
+          "printed": "11.80",
+          "rendered_row": "Diluted",
+          "rendered": "11.80",
+          "concept": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/share",
+          "period_type": "annual"
+        },
+        "assets": {
+          "report": "R4",
+          "row": "Total assets",
+          "printed": "512,163",
+          "rendered_row": "Total assets",
+          "rendered": "512,163",
+          "concept": "us-gaap:Assets",
+          "unit": "USD millions",
+          "period_type": "instant"
+        },
+        "cfo": {
+          "report": "R6",
+          "row": "Net cash from operations",
+          "printed": "118,548",
+          "rendered_row": "Net cash from operations",
+          "rendered": "118,548",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "ppe": {
+          "report": "R6",
+          "row": "Additions to property and equipment",
+          "printed": "(44,477)",
+          "rendered_row": "Additions to property and equipment",
+          "rendered": "(44,477)",
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD millions",
+          "period_type": "annual"
+        }
+      },
+      "auxiliary": {
+        "product_sales": 64773,
+        "services_and_other_sales": 180349,
+        "product_cost": 15272,
+        "services_and_other_cost": 58842,
+        "gross_margin": 171008,
+        "research": 29510,
+        "marketing": 24456,
+        "general": 7609,
+        "other_income_net": -1646,
+        "pretax": 107787,
+        "tax": 19651,
+        "basic_shares": 7431,
+        "diluted_shares": 7469,
+        "liabilities": 243686,
+        "equity": 268477,
+        "financing": -37757,
+        "acquisitions": -69132,
+        "purchases": -17732,
+        "maturities": 24775,
+        "sales": 10894,
+        "investing_other": -1298,
+        "investing": -96970,
+        "fx": -210,
+        "cash_change": -16389,
+        "cash_start": 34704,
+        "cash_end": 18315
+      }
+    },
+    "M25": {
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "fy": 2025,
+      "period_end": "2025-06-30",
+      "filed": "2025-07-30",
+      "accession": "0000950170-25-100235",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm",
+      "accepted_as_displayed": "2025-07-30 16:11:40",
+      "cover": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/R1.htm",
+      "form": "10-K",
+      "amended": false,
+      "focus": "FY",
+      "primary_column": 1,
+      "rendered_column": 1,
+      "reports": {
+        "R2": {
+          "statement": "Income statements",
+          "page": 50,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/R2.htm"
+        },
+        "R4": {
+          "statement": "Balance sheets",
+          "page": 52,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/R4.htm"
+        },
+        "R6": {
+          "statement": "Cash flows statements",
+          "page": 53,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/R6.htm"
+        }
+      },
+      "facts": {
+        "revenue": {
+          "report": "R2",
+          "row": "Total revenue",
+          "printed": "281,724",
+          "rendered_row": "Revenue",
+          "rendered": "281,724",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "cost_of_revenue": {
+          "report": "R2",
+          "row": "Total cost of revenue",
+          "printed": "87,831",
+          "rendered_row": "Cost of revenue",
+          "rendered": "87,831",
+          "concept": "us-gaap:CostOfGoodsAndServicesSold",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "operating_income": {
+          "report": "R2",
+          "row": "Operating income",
+          "printed": "128,528",
+          "rendered_row": "Operating income",
+          "rendered": "128,528",
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "net_income": {
+          "report": "R2",
+          "row": "Net income",
+          "printed": "101,832",
+          "rendered_row": "Net income",
+          "rendered": "101,832",
+          "concept": "us-gaap:NetIncomeLoss",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "eps_basic": {
+          "report": "R2",
+          "row": "Earnings per share / Basic",
+          "printed": "13.70",
+          "rendered_row": "Basic",
+          "rendered": "13.70",
+          "concept": "us-gaap:EarningsPerShareBasic",
+          "unit": "USD/share",
+          "period_type": "annual"
+        },
+        "eps_diluted": {
+          "report": "R2",
+          "row": "Earnings per share / Diluted",
+          "printed": "13.64",
+          "rendered_row": "Diluted",
+          "rendered": "13.64",
+          "concept": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/share",
+          "period_type": "annual"
+        },
+        "assets": {
+          "report": "R4",
+          "row": "Total assets",
+          "printed": "619,003",
+          "rendered_row": "Total assets",
+          "rendered": "619,003",
+          "concept": "us-gaap:Assets",
+          "unit": "USD millions",
+          "period_type": "instant"
+        },
+        "cfo": {
+          "report": "R6",
+          "row": "Net cash from operations",
+          "printed": "136,162",
+          "rendered_row": "Net cash from operations",
+          "rendered": "136,162",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD millions",
+          "period_type": "annual"
+        },
+        "ppe": {
+          "report": "R6",
+          "row": "Additions to property and equipment",
+          "printed": "(64,551)",
+          "rendered_row": "Additions to property and equipment",
+          "rendered": "(64,551)",
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD millions",
+          "period_type": "annual"
+        }
+      },
+      "auxiliary": {
+        "product_sales": 63946,
+        "services_and_other_sales": 217778,
+        "product_cost": 13501,
+        "services_and_other_cost": 74330,
+        "gross_margin": 193893,
+        "research": 32488,
+        "marketing": 25654,
+        "general": 7223,
+        "other_income_net": -4901,
+        "pretax": 123627,
+        "tax": 21795,
+        "basic_shares": 7433,
+        "diluted_shares": 7465,
+        "liabilities": 275524,
+        "equity": 343479,
+        "financing": -51699,
+        "acquisitions": -5978,
+        "purchases": -29775,
+        "maturities": 16079,
+        "sales": 9309,
+        "investing_other": 2317,
+        "investing": -72599,
+        "fx": 63,
+        "cash_change": 11927,
+        "cash_start": 18315,
+        "cash_end": 30242
+      },
+      "prior_column_check": {
+        "revenue": "245,122",
+        "cost_of_revenue": "74,114",
+        "operating_income": "109,433",
+        "net_income": "88,136",
+        "eps_basic": "11.86",
+        "eps_diluted": "11.80",
+        "assets": "512,163",
+        "cfo": "118,548",
+        "ppe": "(44,477)"
+      }
+    },
+    "A24": {
+      "issuer": "AAPL",
+      "cik": "0000320193",
+      "fy": 2024,
+      "period_end": "2024-09-28",
+      "filed": "2024-11-01",
+      "accession": "0000320193-24-000123",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm",
+      "accepted_as_displayed": "2024-11-01 06:01:36",
+      "cover": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/R1.htm",
+      "form": "10-K",
+      "amended": false,
+      "focus": "FY",
+      "primary_column": 1,
+      "rendered_column": 1,
+      "reports": {
+        "R3": {
+          "statement": "Consolidated statements of operations",
+          "page": 29,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/R3.htm"
+        }
+      },
+      "facts": {
+        "revenue": {
+          "report": "R3",
+          "row": "Total net sales",
+          "printed": "391,035",
+          "rendered_row": "Net sales",
+          "rendered": "391,035",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD millions",
+          "period_type": "annual"
+        }
+      },
+      "auxiliary": {
+        "products": 294866,
+        "services": 96169,
+        "cost_of_sales": 210352,
+        "gross_margin": 180683
+      }
+    },
+    "G24": {
+      "issuer": "GOOG",
+      "cik": "0001652044",
+      "fy": 2024,
+      "period_end": "2024-12-31",
+      "filed": "2025-02-05",
+      "accession": "0001652044-25-000014",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+      "filing_detail": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm",
+      "accepted_as_displayed": "2025-02-04 20:41:40",
+      "cover": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/R1.htm",
+      "form": "10-K",
+      "amended": false,
+      "focus": "FY",
+      "primary_column": 3,
+      "rendered_column": 1,
+      "reports": {
+        "R5": {
+          "statement": "Consolidated statements of income",
+          "page": 53,
+          "rendered": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/R5.htm"
+        }
+      },
+      "facts": {
+        "revenue": {
+          "report": "R5",
+          "row": "Revenues",
+          "printed": "350,018",
+          "rendered_row": "Revenues",
+          "rendered": "350,018",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD millions",
+          "period_type": "annual"
+        }
+      },
+      "auxiliary": {
+        "services": 304930,
+        "cloud": 43229,
+        "other_bets": 1648,
+        "hedging": 211,
+        "note_2_total": 350018,
+        "expenses": 237628,
+        "operating_income": 112390
+      }
+    }
+  }
+}

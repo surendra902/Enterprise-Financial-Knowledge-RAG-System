@@ -8,7 +8,7 @@ from conftest import SOURCES
 
 MS_ROWS = [
     ("RevenueFromContractWithCustomerExcludingAssessedTax", "Total revenue", "245,122", "281,724"),
-    ("CostOfRevenue", "Total cost of revenue", "74,114", "87,831"),
+    ("CostOfGoodsAndServicesSold", "Total cost of revenue", "74,114", "87,831"),
     ("OperatingIncomeLoss", "Operating income", "109,433", "128,528"),
     ("NetIncomeLoss", "Net income", "88,136", "101,832"),
     ("EarningsPerShareBasic", "Basic", "11.86", "13.70"),
@@ -67,7 +67,7 @@ def annual(key):
         ]
     if key == "alphabet":
         headings[0] = "Consolidated statements of income"
-        rows = [("Revenues", "Revenues", "350,018", "")]
+        rows = [("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "350,018", "")]
     for heading, group in zip(headings, [rows[:6], rows[6:7], rows[7:]], strict=True):
         if not group:
             continue
